@@ -14,3 +14,10 @@ child source-build identity are required. Backups stay outside plugin discovery.
 
 Run wrapper-smoke.sh on an isolated surface and runtime source/profile/lifecycle
 checks before deployment. Keep installed bytes distinct from candidate tests.
+
+## Agent attribution
+
+Credit work performed by OpenAI Codex with the commit trailer
+`Co-authored-by: Codex <codex@openai.com>`. Do not attribute Codex work to Claude.
+Preserve genuine author/co-author credits in inherited history; do not rewrite
+previous contributors' work to change the GitHub contributors display.
