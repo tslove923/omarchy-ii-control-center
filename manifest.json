@@ -1,18 +1,15 @@
 {
   "schemaVersion": 1,
   "id": "omarchical-impulse.control-center",
-  "name": "Omarchical Impulse — Control Center",
+  "name": "Omarchical Impulse \u2014 Control Center",
   "version": "1.0.0",
   "author": "tslove923",
   "description": "The actual Illogical Impulse Quickshell Android sidebar, launched intact alongside Omarchy.",
   "kinds": [
-    "bar-widget",
-    "service"
+    "bar-widget"
   ],
-  "keepLoaded": true,
   "entryPoints": {
-    "barWidget": "ui/Bar.qml",
-    "service": "ui/Runtime.qml"
+    "barWidget": "ui/Bar.qml"
   },
   "barWidget": {
     "displayName": "Omarchical Impulse Control Center",

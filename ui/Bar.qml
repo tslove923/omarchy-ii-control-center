@@ -4,6 +4,7 @@ import qs.Ui
 
 BarWidget {
     id: root
+    Component.onCompleted: console.info("Omarchical Impulse control-center adapter runtime-split-v1")
     moduleName: "omarchical-impulse.control-center"
     implicitWidth: button.implicitWidth
     implicitHeight: button.implicitHeight

@@ -1,63 +1,16 @@
-# Working on ii Native Control Center
+# Omarchical Impulse Control Center adapter
 
-## Non-negotiable product requirement
+Preserve the actual upstream Illogical Impulse UI and original icon. Do not
+replace it with an imitation. The upstream vendor tree and native bridges now
+live in sibling `omarchical-impulse-runtime`; follow its AGENTS.md when editing
+those sources. This repository is only the Omarchy bar adapter and runtime CLI
+routing. MPRIS and Workspaces do not depend on this element.
 
-This plugin must run the **actual upstream Illogical Impulse Quickshell Android
-control center**, not a similar-looking rewrite. Retain the original icon,
-hover-to-open interaction, notification center, dialogs, calendar, todo service
-and quick-toggle models. Do not replace upstream services with fake/stub
-singletons or substitute native app windows for its in-panel dialogs.
+Only this element hands notification ownership over from Omarchy. Never kill an
+unrelated daemon. Preserve config, user data, existing positions and inline
+settings. Use the runtime's bin/manage for installation/removal/update so a
+rescan cannot be reported as a verified QML update. A fresh host PID and matching
+child source-build identity are required. Backups stay outside plugin discovery.
 
-## Architecture
-
-- Omarchy loads only `ui/Bar.qml` and singleton `ui/Runtime.qml`.
-- The service owns a separate Quickshell process rooted at `vendor/ii`. Each
-  process therefore gets its correct, independent virtual `qs` namespace.
-  Importing both full shells into one root is not equivalent.
-- Internal plugin symlinks are rejected by current Omarchy validation. Canonical
-  adapters live in `native/`; run `python3 bin/sync-native-modules` after editing
-  them. The packaged `vendor/ii/modules/native*` directories must be byte-equal
-  copies, enforced by `tests/verify-source.py`, never independent implementations.
-- `vendor/ii/shell.qml` is the reduced startup adapter; never run upstream's
-  original startup wholesale. It starts a second desktop and ConflictKiller.
-- Preserve original UI code. Any unavoidable compatibility fixes must be small,
-  documented and hash-locked in `provenance/integration-patches.json`, with
-  original hashes in `provenance/upstream.json` and readable patches alongside.
-- Native `WindowDialog` and its signal/loader dismissal contract are present in
-  upstream. Missing host imports do not mean those widgets need reimplementing.
-- This shell's private XDG profile must not overwrite Omarchy's config or a
-  separate ii installation. External native apps recover their real XDG paths
-  through `bin/native-command`.
-
-## State and lifecycle
-
-- Only one process may own `org.freedesktop.Notifications`. Use the supported
-  Omarchy IPC handoff and incremental rollback; never kill an unrelated daemon.
-- Inspect and preserve existing config. Do not restore an old whole shell.json
-  over newer unrelated edits. Preserve rollback records until uninstall succeeds.
-- Copy old todos only on the first default-profile preparation. Do not overwrite
-  existing new tasks, modify the old data, or import personal data into tests.
-- No package installs, VPN enrollment, privileged service changes or input-device
-  permission changes at shell startup. Keep dependency setup explicit.
-- Dependency presence is not proof of functioning hardware or enrolled services.
-  Report unavailable backends; do not claim every physical action was tested.
-
-## Checks
-
-```sh
-python3 tests/verify-source.py
-python3 tests/test-profile.py
-python3 tests/test-installer.py
-python3 tests/test-colors.py  # exact private generator venv required; otherwise skips
-bash tests/wrapper-smoke.sh "$PWD"  # Omarchy host, isolated fake runtime child
-bash tests/isolated-smoke.sh "$PWD" # actual Wayland, private D-Bus/profile
-bash tests/components-smoke.sh "$PWD" # passive tile/dialog creation, no actions
-git diff --check
-```
-
-Keep native smoke tests isolated. Do not test power, network, VPN, or keyboard
-actions on a production session just to satisfy a test count. The test harnesses
-must stop only their own processes and leave normal notifications untouched.
-Preserve vendored byte identity (including upstream whitespace and line endings).
-
-See `docs/VERIFICATION.md` for observed results and explicit coverage limits.
+Run wrapper-smoke.sh on an isolated surface and runtime source/profile/lifecycle
+checks before deployment. Keep installed bytes distinct from candidate tests.
